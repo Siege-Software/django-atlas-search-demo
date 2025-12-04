@@ -1,0 +1,51 @@
+{% extends "admin/change_list.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <style>
+    .search-timing {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 4px solid #417690;
+      border-radius: 4px;
+    }
+    /* Light mode styles */
+    .search-timing {
+      background-color: #f0f0f0;
+      color: #333;
+    }
+    /* Dark mode styles - Django admin uses [data-theme="dark"] or body.dark */
+    [data-theme="dark"] .search-timing,
+    body.dark .search-timing,
+    @media (prefers-color-scheme: dark) {
+      .search-timing {
+        background-color: #2b2b2b;
+        color: #e0e0e0;
+        border-left-color: #5ac8fa;
+      }
+    }
+    /* Fallback for Django admin dark mode class */
+    body.theme-dark .search-timing,
+    .theme-dark .search-timing {
+      background-color: #2b2b2b;
+      color: #e0e0e0;
+      border-left-color: #5ac8fa;
+    }
+  </style>
+{% endblock %}
+
+{% block result_list %}
+  {% if search_time_ms %}
+    <div class="search-timing">
+      <strong>Search completed in:</strong> 
+      {% if search_time_ms < 1000 %}
+        {{ search_time_ms|floatformat:2 }} ms
+      {% else %}
+        {{ search_time_seconds|floatformat:3 }} seconds
+      {% endif %}
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+

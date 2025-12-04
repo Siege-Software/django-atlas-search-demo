@@ -1,0 +1,6 @@
+Django>=5.2.8
+django-atlas-search
+Faker
+python-decouple
+django-debug-toolbar
+
